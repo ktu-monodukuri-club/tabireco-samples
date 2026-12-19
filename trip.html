@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>旅の追体験 | 旅レコ</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="trip.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html">旅レコ</a>
+      <a class="back" href="index.html">← 旅の一覧</a>
+    </div>
+  </header>
+  <main class="container journey">
+    <p id="status" role="status">旅を読み込んでいます…</p>
+    <div id="content" hidden>
+      <div class="trip-heading">
+        <p id="metadata" class="meta"></p>
+        <h1 id="title"></h1>
+        <p id="notice" class="notice"></p>
+      </div>
+      <div class="journey-grid">
+        <section class="player" aria-label="旅の再生">
+          <div class="map-wrap">
+            <div id="map" aria-label="旅の地図"></div>
+            <button id="overview" class="map-button" type="button" aria-pressed="false">全ルート</button>
+          </div>
+          <div class="controls">
+            <div class="clock-row">
+              <time id="clock"></time>
+              <span id="end-time" class="meta"></span>
+            </div>
+            <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="再生位置">
+            <div class="button-row">
+              <button id="play" class="primary" type="button">▶ 再生</button>
+              <div class="speeds" role="group" aria-label="再生速度">
+                <button type="button" data-speed="60" aria-pressed="false">60倍</button>
+                <button type="button" data-speed="120" aria-pressed="false">120倍</button>
+                <button type="button" data-speed="600" aria-pressed="true">600倍</button>
+              </div>
+            </div>
+            <p id="segment" class="segment"></p>
+            <p class="legend"><span class="walk-line"></span> 徒歩 <span class="train-line"></span> 電車 <span class="pin-dot"></span> ポストカード</p>
+          </div>
+          <article id="postcard" class="postcard" aria-live="polite">
+            <p class="meta" id="card-time"></p>
+            <h2 id="card-place">旅のはじまり</h2>
+            <p id="card-text"></p>
+            <p id="card-photo" class="photo-placeholder" hidden></p>
+          </article>
+        </section>
+        <section class="timeline-section">
+          <h2>旅のタイムライン</h2>
+          <ol id="timeline" class="timeline"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="container footer">旅レコ · 旅の追体験</footer>
+</body>
+</html>
