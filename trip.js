@@ -25,10 +25,10 @@ async function init() {
   $('notice').hidden = !$('notice').textContent;
   $('status').hidden = true;
   $('content').hidden = false;
-  setupPlayer(data);
+  setupPlayer(data, new URL(trip.path, document.baseURI));
 }
 
-function setupPlayer({ points, postcards, segments, start, end }) {
+function setupPlayer({ points, postcards, segments, start, end }, routeUrl) {
   const map = L.map('map', { scrollWheelZoom: false });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -102,8 +102,17 @@ function setupPlayer({ points, postcards, segments, start, end }) {
     $('card-time').textContent = card ? formatTime(card.ms) : '';
     $('card-place').textContent = card ? card.place : '旅のはじまり';
     $('card-text').textContent = card ? card.text : 'ポストカードがある地点まで進むと、記録が表示されます。';
-    $('card-photo').textContent = card?.photo || '';
-    $('card-photo').hidden = !card?.photo;
+    const photo = $('card-photo');
+    photo.textContent = card?.photo || '';
+    photo.hidden = !card?.photo;
+    if (card?.photo && /\.(?:jpe?g|png|webp|gif|avif)$/i.test(card.photo)) {
+      const image = document.createElement('img');
+      image.src = new URL(card.photo, routeUrl).href;
+      image.alt = card.text || '写真';
+      image.style.maxWidth = '100%';
+      image.style.height = 'auto';
+      photo.replaceChildren(image);
+    }
     if (card) {
       timelineButtons[index].setAttribute('aria-current', 'true');
       pins[index].setStyle({ radius: 10, fillColor: '#d48c4e' });

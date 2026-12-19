@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-19_osanpo",
+    "title": "お散歩",
+    "date": "2026-12-19",
+    "author": "メンバー",
+    "description": "早朝の散歩。ポストカード 8 枚・写真 3 枚",
+    "path": "trips/2026-12-19_osanpo/route.json"
+  },
+  {
     "id": "2013-10-13_kyoto",
     "title": "京都旅行初日",
     "date": "2013-10-13",
